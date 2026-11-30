@@ -34,7 +34,7 @@
       <div class="masthead-grid" aria-hidden="true"></div>
       <div class="shell">
         <div class="headline">
-          <h1 id="project-title"><span class="title-mark"><img src="assets/casc-favicon.png" alt="" width="64" height="64">CASC<span class="title-divider">:</span></span> <span class="title-term">Cross-Attention</span> Safety Critic <em>for Failure Prediction and Mitigation</em></h1>
+          <h1 id="project-title"><span class="title-main"><span class="title-mark"><img src="assets/casc-favicon.png" alt="" width="64" height="64">CASC<span class="title-divider">:</span></span> <span class="title-term">Cross-Attention</span> Safety Critic</span><em>for Failure Prediction and Mitigation</em></h1>
           <ul class="authors" aria-label="Authors">
             <li><a href="https://willsharpless.github.io/">William Sharpless</a><sup>1,2</sup></li>
             <li><a href="https://research.nvidia.com/labs/aspire/author/apoorva-sharma/">Apoorva Sharma</a><sup>2</sup></li>
@@ -54,7 +54,6 @@
             <li><sup>3</sup> University of Washington</li>
             <li><sup>4</sup> Princeton University</li>
           </ul>
-          <p class="lead">We test the hypothesis that <em class="paper-hypothesis">the latent state of a VLA’s vision-language model, stored in its key–value (K/V) cache, contains enough information to forecast downstream safety failures before action sampling.</em> We introduce CASC to predict a scene’s distribution of safety values as a <strong class="paper-role">run-time safety monitor</strong> or score candidate trajectories as a <strong class="paper-role">safety filter</strong>.</p>
           <div class="actions">
             <a<a class="button primary-button" href="#abstract">Read the abstract</a>
             <a class="button secondary-button" href="#demos">Explore the demos</a>
@@ -82,6 +81,7 @@
     <section class="shell abstract-section" id="abstract" aria-labelledby="abstract-title">
       <div>
         <h2 id="abstract-title">Abstract</h2>
+        <p>We test the hypothesis that <em class="paper-hypothesis">the latent state of a VLA’s vision-language model, stored in its key–value (K/V) cache, contains enough information to forecast downstream safety failures before action sampling.</em> We introduce CASC to predict a scene’s distribution of safety values as a <strong class="paper-role">run-time safety monitor</strong> or score candidate trajectories as a <strong class="paper-role">safety filter</strong>.</p>
         <p>A stochastic vision-language-action model (VLA) can sample both passing and failing trajectories from the same scene. Across eight safety checks, CASC estimates the frequency and severity of violations before the action expert samples a trajectory. After sampling, it estimates each candidate’s safety margins so the policy can rank its options before execution.</p>
       </div>
       <aside class="headline-result" aria-label="Headline result">
