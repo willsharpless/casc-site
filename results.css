@@ -413,6 +413,10 @@
 }
 
 .rx-category-label {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
   color: var(--rx-muted);
   text-align: center;
   font-size: .75rem;
@@ -420,7 +424,8 @@
   line-height: 1.18;
   padding-top: .48rem;
 }
-.rx-category-label .predicate-pill { max-width: 100%; padding-inline: .34em; font-size: .7rem; overflow-wrap: anywhere; }
+.rx-category-label .predicate-pill { flex: 0 0 auto; padding-inline: .3em; font-size: .69rem; white-space: nowrap; }
+.rx-category-label [data-predicate="on_road_high_vel"] { max-width: 100%; white-space: normal; text-wrap: balance; }
 
 .rx-group-grid {
   position: absolute;
@@ -668,7 +673,7 @@
   }
 }
 
-@container rx-chart (max-width: 37rem) {
+@container rx-chart (max-width: 40rem) {
   .rx-group-frame {
     --rx-group-label: 6.3rem;
     margin-left: 0;
@@ -715,6 +720,7 @@
 
   .rx-category-label {
     grid-area: 1 / 1;
+    justify-content: flex-start;
     text-align: left;
     padding: 0;
   }
