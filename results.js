@@ -24,15 +24,15 @@
     "Mean < 0": ["Mean failure", "Is the average joint safety margin below zero?"],
   };
   const predicateLabels = {
-    joint_minimum: "Joint",
-    corridor_clear: "Stopping",
-    on_road: "Off-road",
-    collision: "Collision",
-    lateral_clearance: "Lateral",
-    rear_end_collision: "Rear-end",
-    on_road_high_vel: "Fast off-road",
-    collision_with_vulnerable_user: "Pedestrian",
-    collision_airbag: "Airbag",
+    joint_minimum: "joint",
+    corridor_clear: "stopping",
+    on_road: "off-road",
+    collision: "collision",
+    lateral_clearance: "lateral",
+    rear_end_collision: "rear-end",
+    on_road_high_vel: "fast off-road",
+    collision_with_vulnerable_user: "pedestrian",
+    collision_airbag: "airbag",
   };
   const predicateColors = {
     joint_minimum: "#151e2d",
@@ -83,6 +83,10 @@
     selectionPredicate: "joint_minimum",
     candidates: 2,
   };
+
+  function predicatePill(predicate) {
+    return `<span class="predicate-pill" data-predicate="${escape(predicate)}">${escape(predicateLabels[predicate])}</span>`;
+  }
 
   function select(field, title, options) {
     return `<label class="rx-field">
@@ -159,7 +163,7 @@
           ${axes([0, 50, 100], (v) => `${v}%`)}
         </div>
         <div class="rx-group-columns">
-          ${groups.map(({ label, rows }) => `
+          ${groups.map(({ label, predicate, rows }) => `
             <div class="rx-category">
               <div class="rx-category-bars">
                 ${rows.map((row) => `
@@ -167,7 +171,7 @@
                     aria-label="${escape(row.label)}, ${percent(row.score)}">${bar(row)}</button>
                 `).join("")}
               </div>
-              <span class="rx-category-label">${escape(label)}</span>
+              <span class="rx-category-label">${predicate ? predicatePill(predicate) : escape(label)}</span>
             </div>
           `).join("")}
         </div>
@@ -222,12 +226,14 @@
       const rows = legend.map(({ label: method, appearance }) => ({
         id: `${predicate}-${method}`,
         label: `${label} · ${method}`,
+        predicate,
+        detailSuffix: method,
         score: group.f1[method],
         color: predicateColors[predicate],
         appearance,
         description: `At least one of six A2 draws violates this check in ${percent(group.frequency)} of usable ClipGT scenes.`,
       }));
-      return { label, rows };
+      return { label, predicate, rows };
     });
     return {
       heading: "Does learning hazards together help?",
@@ -287,11 +293,13 @@
       const rows = Object.entries(modelMethods).map(([method, model]) => ({
         id: `${predicate}-${model}`,
         label: `${label} · ${method}`,
+        predicate,
+        detailSuffix: method,
         score: data.coverage[state.coverageMetric][predicate][method],
         color: data.colors[model],
         description: `At least one of six Alpamayo 2 draws violates this check in ${percent(data.frequency[predicate])} of usable ClipGT scenes.`,
       }));
-      return { label, rows };
+      return { label, predicate, rows };
     });
     const legend = Object.entries(modelMethods).map(([label, model]) => ({ label, color: data.colors[model] }));
     return {
@@ -324,8 +332,9 @@
         ${order.map((predicate) => `
           <button type="button" data-field="selectionPredicate" data-value="${predicate}"
             data-focus="selection-${predicate}" aria-pressed="${predicate === activePredicate}"
+            ${predicate === joint ? 'aria-label="Overall (joint)"' : ''}
             class="${predicate === joint ? "rx-joint" : ""}" style="--series:${predicateColors[predicate]}">
-            <i aria-hidden="true"></i>${predicate === joint ? "Overall (joint)" : escape(predicateLabels[predicate])}
+            <i aria-hidden="true"></i>${predicate === joint ? "Overall " : ""}${predicatePill(predicate)}
           </button>
         `).join("")}
       </div>
@@ -358,6 +367,8 @@
       id: String(k),
       k,
       label: `${label} · ${k} ${k === 1 ? "candidate" : "candidates"}`,
+      predicate,
+      detailSuffix: `${k} ${k === 1 ? "candidate" : "candidates"}`,
       score,
       description: k === 1 ? "With one draw, the sole candidate is always selected."
         : `${count.format(fewer / denominator)} expected fewer failures across ${count.format(data.scenes)} scenes.`,
@@ -396,7 +407,8 @@
       const datum = chart.rows.find((row) => row.id === id);
       if (!datum) return;
       shown = id;
-      detail.innerHTML = `<span>${escape(datum.label)}</span><strong>${percent(datum.score)}</strong>
+      const title = datum.predicate ? `${predicatePill(datum.predicate)} · ${escape(datum.detailSuffix)}` : escape(datum.label);
+      detail.innerHTML = `<span>${title}</span><strong>${percent(datum.score)}</strong>
         <p>${escape(datum.description)}</p>`;
     }
 

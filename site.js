@@ -226,14 +226,21 @@ function setSceneView(mode) {
   }
 }
 
+function predicatePill(key, label) {
+  const pill = element("span", "predicate-pill", label.toLowerCase());
+  pill.dataset.predicate = key;
+  return pill;
+}
+
 function selectDraw(draw) {
   activeDraw = draw;
   for (const button of drawGrid.children) {
     button.setAttribute("aria-pressed", String(button.dataset.draw === String(draw.id)));
   }
   const items = (draw.events ?? []).map((event, index) => {
-    const option = element("option", "", `${event.label} · ${event.time.toFixed(1)} s`);
+    const option = element("option", "", `${event.label.toLowerCase()} · ${event.time.toFixed(1)} s`);
     option.value = index;
+    option.dataset.predicate = event.predicate;
     return option;
   });
   violationSelect.disabled = items.length === 0;
@@ -242,7 +249,7 @@ function selectDraw(draw) {
   byId("margin-list").replaceChildren(...sceneData.predicates.map((predicate, index) => {
     const value = draw.margins[index];
     const row = element("li", !Number.isFinite(value) ? "unavailable" : value < 0 ? "negative" : "");
-    row.append(element("span", "", predicate.label), element("strong", "", signed(value)));
+    row.append(predicatePill(predicate.key, predicate.label), element("strong", "", signed(value)));
     return row;
   }));
   showInspection();
@@ -265,12 +272,15 @@ function showInspection() {
   const event = getEvent();
   const prefix = `Draw ${activeDraw.id}${activeDraw.id === activeScene.chosen ? " (CASC choice)" : ""}.`;
   if (event) {
+    violationSelect.dataset.predicate = event.predicate;
     const locations = [];
     if (onScreen(event.camera)) locations.push("front camera");
     if (onScreen(event.bev)) locations.push("bird’s-eye view");
     const marker = locations.length ? ` Marker shown in ${locations.join(" and ")}.` : " The point is outside the displayed views.";
-    summary.textContent = `${prefix} First ${event.label.toLowerCase()} violation at ${event.time.toFixed(1)} s, with evaluated margin ${signed(event.margin)}.${marker}`;
+    summary.replaceChildren(`${prefix} First `, predicatePill(event.predicate, event.label),
+      ` violation at ${event.time.toFixed(1)} s, with evaluated margin ${signed(event.margin)}.${marker}`);
   } else {
+    delete violationSelect.dataset.predicate;
     const detail = activeDraw.safe === true ? "Passes all eight checks over the 6 s horizon."
       : activeDraw.safe === false ? "Violates a check. This draw has no displayed violation locations."
         : "The evaluated status of this draw is unresolved.";
