@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f5f7fb">
   <title>CASC · Cross-Attention Safety Critic for Failure Prediction and Mitigation</title>
   <link rel="icon" href="assets/casc-favicon.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="site.css?v=predicate-pills">
-  <link rel="stylesheet" href="results.css?v=predicate-pills-2">
+  <link rel="stylesheet" href="site.css?v=preprint">
+  <link rel="stylesheet" href="results.css?v=preprint">
   <script src="site.js?v=predicate-pills" defer></script>
   <script src="results.js?v=predicate-pills" defer></script>
 </head>
@@ -24,7 +24,7 @@
         <a href="#method">Method</a>
         <a href="#demos">Demos</a>
         <a href="#results">Results</a>
-        <a class="topbar-paper" href="#abstract">Abstract</a>
+        <a class="topbar-paper" href="assets/paper.pdf" aria-label="Paper (PDF)">Paper</a>
       </nav>
     </div>
   </header>
@@ -56,7 +56,7 @@
             <li><sup>5</sup> Stanford University</li>
           </ul>
           <div class="actions">
-            <a class="button primary-button" href="#abstract">Read the abstract</a>
+            <a class="button primary-button" href="assets/paper.pdf" aria-label="Paper (PDF)">Paper</a>
             <a class="button secondary-button" href="#demos">Explore the demos</a>
           </div>
         </div>
@@ -82,8 +82,7 @@
     <section class="shell abstract-section" id="abstract" aria-labelledby="abstract-title">
       <div>
         <h2 id="abstract-title">Abstract</h2>
-        <p>We test the hypothesis that <em class="paper-hypothesis">the latent state of a VLA’s vision-language model, stored in its key–value (K/V) cache, contains enough information to forecast downstream safety failures before action sampling.</em> We introduce CASC to predict a scene’s distribution of safety values as a <strong class="paper-role">run-time safety monitor</strong> or score candidate trajectories as a <strong class="paper-role">safety filter</strong>.</p>
-        <p>A stochastic vision-language-action model (VLA) can sample both passing and failing trajectories from the same scene. Across eight safety checks, CASC estimates the frequency and severity of violations before the action expert samples a trajectory. After sampling, it estimates each candidate’s safety margins so the policy can rank its options before execution.</p>
+        <p>We test the hypothesis that <em class="paper-hypothesis">the latent state of a VLA’s vision-language model, represented by its K/V cache, contains enough information to forecast downstream safety failures before action sampling.</em> To test this, we introduce the CASC to predict a scene’s distribution of safety values for a tokenized dictionary of predicates, making it a <strong class="paper-role">run-time safety monitor</strong> or a trajectory-selection <strong class="paper-role">safety filter</strong>.</p>
       </div>
       <aside class="headline-result" aria-label="Headline result">
         <strong><span class="result-approx">≈</span>15<span>%</span></strong>
@@ -117,7 +116,7 @@
         </div>
         <div class="data-story">
           <div class="data-story-text">
-            <h3>How we label failures</h3>
+            <h3>Efficient labeling of rare failure data</h3>
             <p>We use a vision-language model to group recurring failures and propose checks. Eight executable evaluators then label candidate trajectories from scene geometry and vehicle motion. A negative margin marks a violation.</p>
             <p>We scanned over 500,000 scenes to assemble about 280,000 failure-enriched scenes with six candidate trajectories each.</p>
           </div>
@@ -156,7 +155,7 @@
       <div class="shell">
         <div class="section-intro">
           <p class="section-label">Research questions</p>
-          <h2 id="results-title">What can the K/V cache tell us?</h2>
+          <h2 id="results-title">What signal is in the K/V?</h2>
           <p>Compare failure forecasts from CASC, shallow K/V probes, and vision-language baselines. Explore how supervision and the choice of VLA affect prediction.</p>
         </div>
         <div id="results-explorer"></div>
@@ -184,7 +183,7 @@
         </a>
         <p>Cross-attention safety critic for failure prediction and mitigation.</p>
       </div>
-      <a class="button secondary-button" href="#abstract">Read the abstract</a>
+      <a class="button secondary-button" href="assets/paper.pdf" aria-label="Paper (PDF)">Paper</a>
     </div>
   </footer>
 
