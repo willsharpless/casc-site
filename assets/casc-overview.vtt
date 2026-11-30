@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.200
+Can the VLM’s key–value cache predict downstream trajectory safety?
+
+00:00:02.200 --> 00:00:05.000
+The action expert samples trajectories from a shared VLM representation.
+
+00:00:05.000 --> 00:00:07.800
+As a safety monitor, CASC forecasts a distribution of trajectory safety margins.
+
+00:00:07.800 --> 00:00:10.500
+As a safety filter, CASC ranks candidates by their predicted joint safety margins.
+
+00:00:10.500 --> 00:00:17.500
+Roadside pedestrian. Labels mark the first off-road, collision, stopping, and pedestrian failures.
+
+00:00:17.500 --> 00:00:24.500
+Night driving by alleys. The bird’s-eye view marks off-road and fast off-road failures.
+
+00:00:24.500 --> 00:00:31.500
+Oncoming truck in a narrow gap. Stopping, collision, and airbag failures mark rejected paths.
+
+00:00:31.500 --> 00:00:35.000
+About 15% fewer joint failures in the held-out evaluation, with one additional draw.

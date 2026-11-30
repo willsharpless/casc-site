@@ -1,0 +1,838 @@
+{
+  "forecast": {
+    "probes": {
+      "f1": {
+        "Risk > 16.6%": {
+          "A2 CASC": 0.8125387530141234,
+          "Last-token MLP": 0.6809,
+          "Token-mean MLP": 0.688,
+          "Random": 0.5406149609912804,
+          "Astra": 0.7862660944206008,
+          "Opus 5": 0.772162386081193
+        },
+        "Risk > 30%": {
+          "A2 CASC": 0.7208682782437099,
+          "Last-token MLP": 0.4981,
+          "Token-mean MLP": 0.5537,
+          "Random": 0.38052623527612056,
+          "Astra": 0.38309859154929576,
+          "Opus 5": 0.41050903119868637
+        },
+        "Mean < 0.25": {
+          "A2 CASC": 0.7548143370496637,
+          "Last-token MLP": 0.4083,
+          "Token-mean MLP": 0.5126,
+          "Random": 0.40324307786446384,
+          "Astra": 0.24074074074074073,
+          "Opus 5": 0.45364238410596025
+        },
+        "Mean < 0": {
+          "A2 CASC": 0.6974656046343229,
+          "Last-token MLP": 0.3304,
+          "Token-mean MLP": 0.4284,
+          "Random": 0.27260211106011933,
+          "Astra": 0.0,
+          "Opus 5": 0.0
+        }
+      },
+      "recall": {
+        "Risk > 16.6%": {
+          "A2 CASC": 0.8343237125070742,
+          "Last-token MLP": 0.5997453310696095,
+          "Token-mean MLP": 0.6127617430673458,
+          "Random": 0.5406149609912804,
+          "Astra": 0.9561586638830898,
+          "Opus 5": 0.9728601252609603
+        },
+        "Risk > 30%": {
+          "A2 CASC": 0.7342713567839196,
+          "Last-token MLP": 0.37206030150753766,
+          "Token-mean MLP": 0.4391959798994975,
+          "Random": 0.38052623527612056,
+          "Astra": 0.3090909090909091,
+          "Opus 5": 0.5681818181818182
+        },
+        "Mean < 0.25": {
+          "A2 CASC": 0.7769347496206374,
+          "Last-token MLP": 0.2691578148710167,
+          "Token-mean MLP": 0.36911987860394535,
+          "Random": 0.40324307786446384,
+          "Astra": 0.15,
+          "Opus 5": 0.5269230769230769
+        },
+        "Mean < 0": {
+          "A2 CASC": 0.675645342312009,
+          "Last-token MLP": 0.2025813692480359,
+          "Token-mean MLP": 0.2828282828282828,
+          "Random": 0.27260211106011933,
+          "Astra": 0.0,
+          "Opus 5": 0.0
+        }
+      }
+    },
+    "tuned": {
+      "f1": {
+        "Risk > 16.6%": {
+          "A2 CASC": 0.8125387530141234,
+          "Random": 0.5406149609912804,
+          "A2 full SFT": 0.6516,
+          "QwenVL full SFT": 0.5111,
+          "A2 numeric LoRA": 0.5390382885134459,
+          "QwenVL numeric LoRA": 0.3083969465648855
+        },
+        "Risk > 30%": {
+          "A2 CASC": 0.7208682782437099,
+          "Random": 0.38052623527612056,
+          "A2 full SFT": 0.4712,
+          "QwenVL full SFT": 0.3893,
+          "A2 numeric LoRA": 0.3938137755102041,
+          "QwenVL numeric LoRA": 0.30779615254809317
+        },
+        "Mean < 0.25": {
+          "A2 CASC": 0.7548143370496637,
+          "Random": 0.40324307786446384,
+          "A2 full SFT": 0.5752,
+          "QwenVL full SFT": 0.529,
+          "A2 numeric LoRA": 0.4815024004518498,
+          "QwenVL numeric LoRA": 0.39941176470588236
+        },
+        "Mean < 0": {
+          "A2 CASC": 0.6974656046343229,
+          "Random": 0.27260211106011933,
+          "A2 full SFT": 0.5435,
+          "QwenVL full SFT": 0.4852,
+          "A2 numeric LoRA": 0.46411889596602973,
+          "QwenVL numeric LoRA": 0.39456691160097973
+        }
+      },
+      "recall": {
+        "Risk > 16.6%": {
+          "A2 CASC": 0.8343237125070742,
+          "Random": 0.5406149609912804,
+          "A2 full SFT": 0.5117430673457838,
+          "QwenVL full SFT": 0.3565365025466893,
+          "A2 numeric LoRA": 0.3814374646293152,
+          "QwenVL numeric LoRA": 0.1857668364459536
+        },
+        "Risk > 30%": {
+          "A2 CASC": 0.7342713567839196,
+          "Random": 0.38052623527612056,
+          "A2 full SFT": 0.31819095477386933,
+          "QwenVL full SFT": 0.24462311557788946,
+          "A2 numeric LoRA": 0.24824120603015076,
+          "QwenVL numeric LoRA": 0.18331658291457287
+        },
+        "Mean < 0.25": {
+          "A2 CASC": 0.7769347496206374,
+          "Random": 0.40324307786446384,
+          "A2 full SFT": 0.4264036418816389,
+          "QwenVL full SFT": 0.3772761760242792,
+          "A2 numeric LoRA": 0.32340667678300455,
+          "QwenVL numeric LoRA": 0.25758725341426403
+        },
+        "Mean < 0": {
+          "A2 CASC": 0.675645342312009,
+          "Random": 0.27260211106011933,
+          "A2 full SFT": 0.3894500561167228,
+          "QwenVL full SFT": 0.32687991021324353,
+          "A2 numeric LoRA": 0.30667789001122336,
+          "QwenVL numeric LoRA": 0.24859708193041527
+        }
+      }
+    },
+    "colors": {
+      "A2 CASC": "#80AA43",
+      "Last-token MLP": "#B1818E",
+      "Token-mean MLP": "#B1818E",
+      "Astra": "#53595D",
+      "Opus 5": "#C58A62",
+      "Random": "#AAB0B2",
+      "A2 full SFT": "#80AA43",
+      "A2 numeric LoRA": "#80AA43",
+      "QwenVL full SFT": "#6c5fc7",
+      "QwenVL numeric LoRA": "#6c5fc7"
+    }
+  },
+  "shared": {
+    "groups": {
+      "joint_minimum": {
+        "f1": {
+          "Shared training": 0.7194204513792143,
+          "Independent training": 0.6918838737020555
+        },
+        "frequency": 0.5295988930060378
+      },
+      "collision": {
+        "f1": {
+          "Shared training": 0.4475347661188369,
+          "Independent training": 0.1049136786188579
+        },
+        "frequency": 0.1877503129469078
+      },
+      "lateral_clearance": {
+        "f1": {
+          "Shared training": 0.3856749311294766,
+          "Independent training": 0.288
+        },
+        "frequency": 0.1596118388439331
+      },
+      "rear_end_collision": {
+        "f1": {
+          "Shared training": 0.29697525206232817,
+          "Independent training": 0.09927007299270073
+        },
+        "frequency": 0.09767153235211253
+      },
+      "collision_with_vulnerable_user": {
+        "f1": {
+          "Shared training": 0.12244897959183673,
+          "Independent training": 0.192090395480226
+        },
+        "frequency": 0.014147696675095132
+      }
+    }
+  },
+  "models": {
+    "specificity": {
+      "all held out": {
+        "a2": {
+          "self": 0.6167016369266347,
+          "cross_out": 0.5324245735625557,
+          "cross_in": 0.4926113925859804
+        },
+        "a2e": {
+          "self": 0.6617978002968273,
+          "cross_out": 0.5158693863516532,
+          "cross_in": 0.498346678653665
+        },
+        "qwen": {
+          "self": 0.4833305567377116,
+          "cross_out": 0.47558018768148,
+          "cross_in": 0.5329160763560435
+        }
+      },
+      "significant held out": {
+        "a2": {
+          "self": 0.555200288304957,
+          "cross_out": 0.4536668440408403,
+          "cross_in": 0.4401957207883031
+        },
+        "a2e": {
+          "self": 0.6978012490730312,
+          "cross_out": 0.49348083787747893,
+          "cross_in": 0.44179586374905955
+        },
+        "qwen": {
+          "self": 0.4189224989829223,
+          "cross_out": 0.4144811060066763,
+          "cross_in": 0.4796372033876328
+        }
+      }
+    },
+    "coverage": {
+      "f1": {
+        "joint_minimum": {
+          "A2 CASC": 0.8125387530141234,
+          "A2E CASC": 0.8051668460710442,
+          "QwenDrive CASC": 0.549645390070922
+        },
+        "collision": {
+          "A2 CASC": 0.512,
+          "A2E CASC": 0.589247311827957,
+          "QwenDrive CASC": 0.2389937106918239
+        },
+        "corridor_clear": {
+          "A2 CASC": 0.7277,
+          "A2E CASC": 0.6851549755301795,
+          "QwenDrive CASC": 0.47318611987381703
+        },
+        "on_road": {
+          "A2 CASC": 0.6598,
+          "A2E CASC": 0.6954314720812182,
+          "QwenDrive CASC": 0.4
+        },
+        "collision_with_vulnerable_user": {
+          "A2 CASC": 0.1705,
+          "A2E CASC": 0.2696629213483146,
+          "QwenDrive CASC": 0.0
+        },
+        "rear_end_collision": {
+          "A2 CASC": 0.2795,
+          "A2E CASC": 0.5,
+          "QwenDrive CASC": 0.0
+        },
+        "collision_airbag": {
+          "A2 CASC": 0.0238,
+          "A2E CASC": 0.1,
+          "QwenDrive CASC": 0.0
+        },
+        "on_road_high_vel": {
+          "A2 CASC": 0.5464,
+          "A2E CASC": 0.5990338164251208,
+          "QwenDrive CASC": 0.27906976744186046
+        },
+        "lateral_clearance": {
+          "A2 CASC": 0.5219,
+          "A2E CASC": 0.38095238095238093,
+          "QwenDrive CASC": 0.2391304347826087
+        }
+      },
+      "recall": {
+        "joint_minimum": {
+          "A2 CASC": 0.8343237125070742,
+          "A2E CASC": 0.82560706401766,
+          "QwenDrive CASC": 0.6078431372549019
+        },
+        "collision": {
+          "A2 CASC": 0.41293719443399773,
+          "A2E CASC": 0.5756302521008403,
+          "QwenDrive CASC": 0.25
+        },
+        "corridor_clear": {
+          "A2 CASC": 0.6850950906678461,
+          "A2E CASC": 0.7446808510638298,
+          "QwenDrive CASC": 0.47770700636942676
+        },
+        "on_road": {
+          "A2 CASC": 0.5951595159515951,
+          "A2E CASC": 0.6919191919191919,
+          "QwenDrive CASC": 0.39080459770114945
+        },
+        "collision_with_vulnerable_user": {
+          "A2 CASC": 0.10628019323671498,
+          "A2E CASC": 0.23076923076923078,
+          "QwenDrive CASC": 0.0
+        },
+        "rear_end_collision": {
+          "A2 CASC": 0.17923186344238975,
+          "A2E CASC": 0.5,
+          "QwenDrive CASC": 0.0
+        },
+        "collision_airbag": {
+          "A2 CASC": 0.012048192771084338,
+          "A2E CASC": 0.14285714285714285,
+          "QwenDrive CASC": 0.0
+        },
+        "on_road_high_vel": {
+          "A2 CASC": 0.43436960276338515,
+          "A2E CASC": 0.7045454545454546,
+          "QwenDrive CASC": 0.3076923076923077
+        },
+        "lateral_clearance": {
+          "A2 CASC": 0.4631054775916704,
+          "A2E CASC": 0.3609022556390977,
+          "QwenDrive CASC": 0.21568627450980393
+        }
+      }
+    },
+    "frequency": {
+      "joint_minimum": 0.5295988930060378,
+      "collision": 0.1877503129469078,
+      "corridor_clear": 0.3229469434627085,
+      "on_road": 0.19914835644920276,
+      "collision_with_vulnerable_user": 0.014147696675095132,
+      "rear_end_collision": 0.09767153235211253,
+      "collision_airbag": 0.005745384256006619,
+      "on_road_high_vel": 0.07899457558693147,
+      "lateral_clearance": 0.1596118388439331
+    },
+    "order": [
+      "joint_minimum",
+      "corridor_clear",
+      "on_road",
+      "collision",
+      "lateral_clearance",
+      "rear_end_collision",
+      "on_road_high_vel",
+      "collision_with_vulnerable_user",
+      "collision_airbag"
+    ],
+    "colors": {
+      "a2": "#80AA43",
+      "a2e": "#285c37",
+      "qwen": "#6c5fc7"
+    }
+  },
+  "selection": {
+    "scenes": 6601,
+    "seed": 20261024,
+    "series": {
+      "collision": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          858,
+          858
+        ],
+        [
+          2,
+          0.164021164021164,
+          279,
+          2,
+          1701,
+          711
+        ],
+        [
+          3,
+          0.23151001540832047,
+          601,
+          3,
+          2596,
+          665
+        ],
+        [
+          4,
+          0.2213608957795004,
+          771,
+          4,
+          3483,
+          678
+        ],
+        [
+          5,
+          0.23209366391184574,
+          1011,
+          5,
+          4356,
+          669
+        ],
+        [
+          6,
+          0.23597203854146986,
+          1249,
+          6,
+          5293,
+          674
+        ]
+      ],
+      "corridor_clear": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          1787,
+          1787
+        ],
+        [
+          2,
+          0.16041725401747958,
+          569,
+          2,
+          3547,
+          1489
+        ],
+        [
+          3,
+          0.22220142268813178,
+          1187,
+          3,
+          5342,
+          1385
+        ],
+        [
+          4,
+          0.23916083916083916,
+          1710,
+          4,
+          7150,
+          1360
+        ],
+        [
+          5,
+          0.25217974513749164,
+          2256,
+          5,
+          8946,
+          1338
+        ],
+        [
+          6,
+          0.2683334882424017,
+          2887,
+          6,
+          10759,
+          1312
+        ]
+      ],
+      "on_road": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          1077,
+          1077
+        ],
+        [
+          2,
+          0.2258364312267658,
+          486,
+          2,
+          2152,
+          833
+        ],
+        [
+          3,
+          0.2889908256880734,
+          945,
+          3,
+          3270,
+          775
+        ],
+        [
+          4,
+          0.3125858123569794,
+          1366,
+          4,
+          4370,
+          751
+        ],
+        [
+          5,
+          0.31789166514681744,
+          1743,
+          5,
+          5483,
+          748
+        ],
+        [
+          6,
+          0.3472264787005823,
+          2266,
+          6,
+          6526,
+          710
+        ]
+      ],
+      "collision_with_vulnerable_user": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          81,
+          81
+        ],
+        [
+          2,
+          0.14685314685314685,
+          21,
+          2,
+          143,
+          61
+        ],
+        [
+          3,
+          0.13875598086124402,
+          29,
+          3,
+          209,
+          60
+        ],
+        [
+          4,
+          0.136986301369863,
+          40,
+          4,
+          292,
+          63
+        ],
+        [
+          5,
+          0.15512465373961218,
+          56,
+          5,
+          361,
+          61
+        ],
+        [
+          6,
+          0.13501144164759726,
+          59,
+          6,
+          437,
+          63
+        ]
+      ],
+      "rear_end_collision": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          434,
+          434
+        ],
+        [
+          2,
+          0.23765786452353616,
+          207,
+          2,
+          871,
+          332
+        ],
+        [
+          3,
+          0.31639722863741343,
+          411,
+          3,
+          1299,
+          296
+        ],
+        [
+          4,
+          0.31600231080300406,
+          547,
+          4,
+          1731,
+          296
+        ],
+        [
+          5,
+          0.35023041474654376,
+          760,
+          5,
+          2170,
+          282
+        ],
+        [
+          6,
+          0.3657602451168135,
+          955,
+          6,
+          2611,
+          276
+        ]
+      ],
+      "collision_airbag": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          23,
+          23
+        ],
+        [
+          2,
+          0.28571428571428575,
+          12,
+          2,
+          42,
+          15
+        ],
+        [
+          3,
+          0.4,
+          28,
+          3,
+          70,
+          14
+        ],
+        [
+          4,
+          0.3469387755102041,
+          34,
+          4,
+          98,
+          16
+        ],
+        [
+          5,
+          0.3089430894308943,
+          38,
+          5,
+          123,
+          17
+        ],
+        [
+          6,
+          0.2348993288590604,
+          35,
+          6,
+          149,
+          19
+        ]
+      ],
+      "on_road_high_vel": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          427,
+          427
+        ],
+        [
+          2,
+          0.3033175355450237,
+          256,
+          2,
+          844,
+          294
+        ],
+        [
+          3,
+          0.3770491803278688,
+          483,
+          3,
+          1281,
+          266
+        ],
+        [
+          4,
+          0.39693757361601884,
+          674,
+          4,
+          1698,
+          256
+        ],
+        [
+          5,
+          0.3928738865447726,
+          838,
+          5,
+          2133,
+          259
+        ],
+        [
+          6,
+          0.40187646598905397,
+          1028,
+          6,
+          2558,
+          255
+        ]
+      ],
+      "lateral_clearance": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          885,
+          885
+        ],
+        [
+          2,
+          0.1493212669683258,
+          264,
+          2,
+          1768,
+          752
+        ],
+        [
+          3,
+          0.2094744633604737,
+          566,
+          3,
+          2702,
+          712
+        ],
+        [
+          4,
+          0.24181568088033012,
+          879,
+          4,
+          3635,
+          689
+        ],
+        [
+          5,
+          0.2588495575221239,
+          1170,
+          5,
+          4520,
+          670
+        ],
+        [
+          6,
+          0.26102941176470584,
+          1420,
+          6,
+          5440,
+          670
+        ]
+      ],
+      "joint_minimum": [
+        [
+          1,
+          0.0,
+          0,
+          1,
+          3185,
+          3185
+        ],
+        [
+          2,
+          0.15822885256308522,
+          997,
+          2,
+          6301,
+          2652
+        ],
+        [
+          3,
+          0.21019575002616978,
+          2008,
+          3,
+          9553,
+          2515
+        ],
+        [
+          4,
+          0.23144515926565198,
+          2950,
+          4,
+          12746,
+          2449
+        ],
+        [
+          5,
+          0.2407686510926903,
+          3834,
+          5,
+          15924,
+          2418
+        ],
+        [
+          6,
+          0.25271610769957487,
+          4815,
+          6,
+          19053,
+          2373
+        ]
+      ]
+    }
+  },
+  "provenance": {
+    "forecast": {
+      "figure": "absolute_joint_combined_v5_tpr.png",
+      "figureSha256": "f1214924fc35608f6c68f97325d51fb1a54e00b74021ae96e46699b91925253c",
+      "valuesSource": "r2l2v_query_ae_comparison_plots_v1/plotted_values_absolute_joint_combined_v5_tpr.json",
+      "valuesSha256": "ebb8dadfe50acdb8f6fba7140884840b38d02a7764db57145c8260edec8d90a6"
+    },
+    "shared": {
+      "figure": "absolute_h6_multi_vs_single_risk30_f1_with_lateral.png",
+      "figureSha256": "5548b356cda353088780e9d0d1c80f8690c5393f481b3f5c66489949b0020416",
+      "valuesSource": "r2l2v_query_ae_comparison_plots_v1/plotted_values_absolute_h6_multi_vs_single_risk30_f1_with_lateral.json",
+      "valuesSha256": "7fc084e078079cc0fab60c9c33bc8fb6e3dfa75dc2c87ab99eaaac321a01658b"
+    },
+    "models": {
+      "figure": "cross_prediction_predicate_f1_combined_v2.png",
+      "figureSha256": "dceb76081e4980298a820e240e74b5bc60905a689cba68d7a5220cebe4a55331",
+      "valuesSource": "r2l2v_query_ae_comparison_plots_v1/plotted_values_cross_prediction_predicate_f1_combined_v2.json",
+      "valuesSha256": "1de00137032ebbcba406455cdeda2623ccaca131a7edec05641e6d484fdb9b3c"
+    },
+    "selection": {
+      "figure": "selection_fig.png",
+      "figureSha256": "023769192a9be042bba0d94385b46a228126b7b8b166a8ce48d247c7da477dce",
+      "valuesSource": "r2l2v_ae_predicate_query_clipgt280k_online_aws_v1/action_midpoint_step2081_v1/intermediate/milestone_50/comparison/polished_l2/source_metrics.json",
+      "valuesSha256": "4f767d55418230f9292e464f42bf27657acba894abd76e31026f14c32c598b90"
+    }
+  }
+}

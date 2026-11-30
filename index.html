@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CASC reads a VLA’s key–value cache to forecast downstream safety failures and rank candidate trajectories.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>CASC · Cross-Attention Safety Critic for Failure Prediction and Mitigation</title>
+  <link rel="icon" href="assets/casc-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="results.css">
+  <script src="site.js" defer></script>
+  <script src="results.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="#top" aria-label="CASC home">
+        <img src="assets/casc-logo.png" alt="" width="37" height="37">
+        <span>CASC</span>
+      </a>
+      <nav aria-label="On this page">
+        <a href="#method">Method</a>
+        <a href="#demos">Demos</a>
+        <a href="#results">Results</a>
+        <a<a class="topbar-paper" href="#abstract">Abstract</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead" aria-labelledby="project-title">
+      <div class="masthead-grid" aria-hidden="true"></div>
+      <div class="shell">
+        <div class="headline">
+          <h1 id="project-title"><span class="title-mark"><img src="assets/casc-favicon.png" alt="" width="64" height="64">CASC<span class="title-divider">:</span></span> <span class="title-term">Cross-Attention</span> Safety Critic <em>for Failure Prediction and Mitigation</em></h1>
+          <ul class="authors" aria-label="Authors">
+            <li><a href="https://willsharpless.github.io/">William Sharpless</a><sup>1,2</sup></li>
+            <li><a href="https://research.nvidia.com/labs/aspire/author/apoorva-sharma/">Apoorva Sharma</a><sup>2</sup></li>
+            <li><a href="https://stanfordasl.github.io/people/edward-schmerling/">Edward Schmerling</a><sup>2</sup></li>
+            <li><a href="https://faculty.washington.edu/kymleung/">Karen Leung</a><sup>2,3</sup></li>
+            <li><a href="https://aasherh.github.io/">Asher James Hancock</a><sup>2,4</sup></li>
+            <li><a href="https://www.maximilianigl.com/">Maximilian Igl</a><sup>2</sup></li>
+            <li><a href="https://sushantveer.github.io/">Sushant Veer</a><sup>2</sup></li>
+            <li><a href="https://thomasrantian.github.io/">Thomas Tian</a><sup>2</sup></li>
+            <li><a href="https://sylviaherbert.com/">Sylvia Lee Herbert</a><sup>1</sup></li>
+            <li><a href="https://www.borisivanovic.com/">Boris Ivanovic</a><sup>2</sup></li>
+            <li><a href="https://web.stanford.edu/~pavone/">Marco Pavone</a><sup>2</sup></li>
+          </ul>
+          <ul class="affiliations" aria-label="Affiliations">
+            <li><sup>1</sup> University of California, San Diego</li>
+            <li><sup>2</sup> NVIDIA</li>
+            <li><sup>3</sup> University of Washington</li>
+            <li><sup>4</sup> Princeton University</li>
+          </ul>
+          <p class="lead">We test the hypothesis that <em class="paper-hypothesis">the latent state of a VLA’s vision-language model, stored in its key–value (K/V) cache, contains enough information to forecast downstream safety failures before action sampling.</em> We introduce CASC to predict a scene’s distribution of safety values as a <strong class="paper-role">run-time safety monitor</strong> or score candidate trajectories as a <strong class="paper-role">safety filter</strong>.</p>
+          <div class="actions">
+            <a<a class="button primary-button" href="#abstract">Read the abstract</a>
+            <a class="button secondary-button" href="#demos">Explore the demos</a>
+          </div>
+        </div>
+        <figure class="hero-film">
+          <div class="video-shell">
+            <video id="overview-video" controls playsinline preload="none" poster="assets/casc-overview.webp" aria-label="CASC overview film">
+              <source src="assets/casc-overview.mp4" type="video/mp4">
+              <track kind="captions" src="assets/casc-overview.vtt" srclang="en" label="English">
+            </video>
+            <button class="hero-play" type="button" aria-controls="overview-video" hidden>
+              <span class="play-symbol" aria-hidden="true"></span>
+              <span><strong>Watch CASC in action</strong><small>Framework and driving examples</small></span>
+            </button>
+          </div>
+          <figcaption>
+            <span>From the shared K/V cache to safety forecasts and candidate selection.</span>
+            <span class="film-downloads"><a href="assets/casc-overview.mp4" download>Download MP4</a><a href="assets/casc-overview.gif" download>GIF</a></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div>
+        <h2 id="abstract-title">Abstract</h2>
+        <p>A stochastic vision-language-action model (VLA) can sample both passing and failing trajectories from the same scene. Across eight safety checks, CASC estimates the frequency and severity of violations before the action expert samples a trajectory. After sampling, it estimates each candidate’s safety margins so the policy can rank its options before execution.</p>
+      </div>
+      <aside class="headline-result" aria-label="Headline result">
+        <strong><span class="result-approx">≈</span>15<span>%</span></strong>
+        <div>
+          <p>fewer joint failures</p>
+          <span>Compared with random selection between two candidate trajectories in the held-out evaluation.</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">Method</p>
+          <h2 id="method-title">One shared representation, two safety tasks.</h2>
+          <p>The vision-language model’s key/value (K/V) cache encodes the scene and conditions the action expert. CASC cross-attends to that same cache while the driving policy stays frozen.</p>
+        </div>
+        <div class="method-explorer">
+          <div class="method-display">
+            <a href="assets/framework-figure.webp" class="figure-trigger" data-figure-title="CASC framework" aria-label="Expand the CASC framework" aria-haspopup="dialog">
+              <img src="assets/framework-figure.webp" width="4600" height="2023" loading="lazy" alt="The paper’s framework figure shows the scene representation feeding the action expert and CASC for scene-level and trajectory-level safety prediction.">
+              <span class="figure-expand" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="method-controls" role="group" aria-label="Explore the framework">
+            <button type="button" data-method="read" aria-pressed="true" aria-controls="method-detail"><span>Shared K/V cache</span><small>Read the scene</small></button>
+            <button type="button" data-method="monitor" aria-pressed="false" aria-controls="method-detail"><span>Safety monitor</span><small>Forecast the spread of outcomes</small></button>
+            <button type="button" data-method="filter" aria-pressed="false" aria-controls="method-detail"><span>Safety filter</span><small>Rank sampled paths</small></button>
+          </div>
+          <p id="method-detail" class="method-detail" aria-live="polite">The action expert and CASC read the same set of keys and values across the language model’s layers. The action expert uses them to generate paths, while the critic uses them to predict safety margins.</p>
+        </div>
+        <div class="data-story">
+          <div class="data-story-text">
+            <h3>How we label failures</h3>
+            <p>We use a vision-language model to group recurring failures and propose checks. Eight executable evaluators then label candidate trajectories from scene geometry and vehicle motion. A negative margin marks a violation.</p>
+            <p>We scanned over 500,000 scenes to assemble about 280,000 failure-enriched scenes with six candidate trajectories each.</p>
+          </div>
+          <figure class="pipeline">
+            <a href="assets/data-figure.webp" class="figure-trigger" data-figure-title="Failure taxonomy and data construction" aria-label="Expand the failure taxonomy and data construction figure" aria-haspopup="dialog">
+              <img src="assets/data-figure.webp" width="5200" height="2095" loading="lazy" alt="The data figure shows VLM-assisted discovery of failure types, eight executable safety checks, and construction of the safety-enriched corpus.">
+              <span class="figure-expand" aria-hidden="true"></span>
+            </a>
+            <figcaption>Failure taxonomy and data construction</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demos" aria-labelledby="demos-title">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">Driving demos</p>
+          <h2 id="demos-title">See where trajectories diverge.</h2>
+          <p>Each replay overlays six simulated candidate paths on footage from the human drive. Open a scene to compare the critic’s scores with the evaluated margins and inspect where a path violates a check.</p>
+        </div>
+        <ul class="trajectory-key" aria-label="Trajectory colors">
+          <li><i class="swatch human"></i> Logged human</li>
+          <li><i class="swatch safe"></i> Passes all checks</li>
+          <li><i class="swatch fail"></i> Violates a check</li>
+          <li><i class="swatch selected"></i> CASC choice</li>
+        </ul>
+        <div class="scene-grid" id="scene-grid" aria-busy="true"></div>
+        <p id="scene-status" class="scene-status" role="status"></p>
+        <div class="gallery-actions"><button type="button" class="button gallery-button" id="show-scenes" aria-controls="scene-grid" aria-expanded="false" hidden>Show all scenes</button></div>
+        <noscript><p>Enable JavaScript to replay and inspect the driving scenes.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">Research questions</p>
+          <h2 id="results-title">What can the K/V cache tell us?</h2>
+          <p>Compare failure forecasts from CASC, shallow K/V probes, and vision-language baselines. Explore how supervision and the choice of VLA affect prediction.</p>
+        </div>
+        <div id="results-explorer"></div>
+        <noscript><p>Enable JavaScript to explore the results.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section selection-section" id="selection" aria-labelledby="selection-title">
+      <div class="shell">
+        <div class="section-intro">
+          <h2 id="selection-title">Can trajectory selection reduce failures?</h2>
+          <p>CASC ranks candidates by predicted joint safety margin. Compare the failure rate after selection with the rate from choosing a candidate uniformly at random.</p>
+        </div>
+        <div id="selection-explorer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="wordmark" href="#top" aria-label="Back to top">
+          <img src="assets/casc-logo.png" alt="" width="37" height="37">
+          <span>CASC</span>
+        </a>
+        <p>Cross-attention safety critic for failure prediction and mitigation.</p>
+      </div>
+      <a<a class="button secondary-button" href="#abstract">Read the abstract</a>
+    </div>
+  </footer>
+
+  <dialog id="scene-dialog" aria-labelledby="scene-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="scene-title"></h2>
+        <p id="scene-summary"></p>
+      </div>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close scene" autofocus>×</button></form>
+    </div>
+    <div class="dialog-tabs" role="group" aria-label="Scene view">
+      <button type="button" data-view="replay" aria-controls="replay-view" aria-pressed="true">Replay</button>
+      <button type="button" data-view="inspect" aria-controls="inspect-view" aria-pressed="false">Inspect trajectories</button>
+    </div>
+    <div id="replay-view" class="dialog-panel">
+      <video id="scene-video" controls muted loop playsinline preload="metadata" aria-label="Animated scene and candidate trajectories"></video>
+      <div class="replay-tools">
+        <button class="button secondary-button" id="replay-scene" type="button">Replay from start</button>
+        <div class="download-actions"><a id="scene-download-mp4" download>Download MP4</a><a id="scene-download-gif" download>Download GIF</a></div>
+      </div>
+      <p class="replay-caption">Recorded human drive with simulated candidate paths.</p>
+    </div>
+    <div id="inspect-view" class="dialog-panel" hidden>
+      <p class="inspect-explainer">Draws are ranked by predicted joint margin. The evaluated joint margin is the lowest of the eight safety margins over six seconds.</p>
+      <div class="draw-grid" id="draw-grid" role="group" aria-label="Choose a trajectory"></div>
+      <div class="inspect-toolbar">
+        <label for="violation-select">Violation location</label>
+        <select id="violation-select"></select>
+      </div>
+      <p id="inspection-summary" class="inspection-summary" aria-live="polite"></p>
+      <div class="view-grid">
+        <figure class="inspect-view">
+          <button type="button" class="path-layer figure-trigger" data-expand-view="camera" aria-label="Expand front camera and trajectory overlays" aria-haspopup="dialog">
+            <img id="front-view" alt="Front camera from the scene context">
+            <canvas id="front-overlay" aria-hidden="true"></canvas>
+            <span class="figure-expand" aria-hidden="true"></span>
+          </button>
+          <figcaption>Front camera</figcaption>
+        </figure>
+        <figure class="inspect-view">
+          <button type="button" class="path-layer figure-trigger" data-expand-view="bev" aria-label="Expand bird’s-eye view and trajectory overlays" aria-haspopup="dialog">
+            <img id="bev-view" alt="Bird’s-eye view of mapped roads and tracked objects">
+            <canvas id="bev-overlay" aria-hidden="true"></canvas>
+            <span class="figure-expand" aria-hidden="true"></span>
+          </button>
+          <figcaption>Bird’s-eye view at 4.8 s</figcaption>
+        </figure>
+      </div>
+      <ul class="trajectory-key inspect-key" aria-label="Trajectory colors">
+        <li><i class="swatch human"></i> Logged human</li>
+        <li><i class="swatch safe"></i> Passes all checks</li>
+        <li><i class="swatch fail"></i> Violates a check</li>
+        <li><i class="swatch selected"></i> CASC choice</li>
+        <li><i class="swatch violation"></i> Violation marker</li>
+      </ul>
+      <h3 class="margins-title">Evaluated margins over 6 s</h3>
+      <ul id="margin-list" class="margin-list"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <header class="figure-toolbar">
+      <h2 id="figure-title"></h2>
+      <button class="button secondary-button" type="button" id="figure-zoom" aria-pressed="false" aria-label="Show image at actual size">Actual size</button>
+      <form method="dialog"><button class="figure-close" type="submit" aria-label="Close expanded image" autofocus>×</button></form>
+    </header>
+    <div id="figure-stage" class="figure-stage">
+      <img id="figure-image" alt="" hidden>
+      <canvas id="figure-canvas" role="img" hidden></canvas>
+    </div>
+  </dialog>
+</body>
+</html>
