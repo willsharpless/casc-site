@@ -22,4 +22,4 @@ Night driving by alleys. CASC selects a trajectory without off-road, fast off-ro
 Oncoming truck in a narrow gap. CASC selects a trajectory without collision, stopping, airbag.
 
 00:00:31.500 --> 00:00:35.000
-About 15% fewer joint failures in the held-out evaluation, with one additional draw.
+About 21% fewer joint failures when choosing between three candidate diffusion samples. Preventing hard safety failures in an estimated 669 held-out driving scenes.

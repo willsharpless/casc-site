@@ -24,7 +24,7 @@
         <a href="#method">Method</a>
         <a href="#demos">Demos</a>
         <a href="#results">Results</a>
-        <a class="topbar-paper" href="assets/paper.pdf" aria-label="Paper (PDF)">Paper</a>
+        <a class="topbar-paper" href="assets/paper.pdf?v=front-page" aria-label="Paper (PDF)">Paper</a>
       </nav>
     </div>
   </header>
@@ -56,15 +56,15 @@
             <li><sup>5</sup> Stanford University</li>
           </ul>
           <div class="actions">
-            <a class="button primary-button" href="assets/paper.pdf" aria-label="Paper (PDF)">Paper</a>
+            <a class="button primary-button" href="assets/paper.pdf?v=front-page" aria-label="Paper (PDF)">Paper</a>
             <a class="button secondary-button" href="#demos">Explore the demos</a>
           </div>
         </div>
         <figure class="hero-film">
           <div class="video-shell">
             <video id="overview-video" controls playsinline preload="none" poster="assets/casc-overview.webp?v=predicate-pills" aria-label="CASC overview film">
-              <source src="assets/casc-overview.mp4?v=predicate-pills" type="video/mp4">
-              <track kind="captions" src="assets/casc-overview.vtt?v=predicate-pills" srclang="en" label="English">
+              <source src="assets/casc-overview.mp4?v=three-samples" type="video/mp4">
+              <track kind="captions" src="assets/casc-overview.vtt?v=three-samples" srclang="en" label="English">
             </video>
             <button class="hero-play" type="button" aria-controls="overview-video" hidden>
               <span class="play-symbol" aria-hidden="true"></span>
@@ -73,7 +73,7 @@
           </div>
           <figcaption>
             <span>From the shared K/V cache to safety forecasts and candidate selection.</span>
-            <span class="film-downloads"><a href="assets/casc-overview.mp4?v=predicate-pills" download>Download MP4</a><a href="assets/casc-overview.gif?v=predicate-pills" download>GIF</a></span>
+            <span class="film-downloads"><a href="assets/casc-overview.mp4?v=three-samples" download>Download MP4</a><a href="assets/casc-overview.gif?v=three-samples" download>GIF</a></span>
           </figcaption>
         </figure>
       </div>
@@ -85,10 +85,11 @@
         <p>We test the hypothesis that <em class="paper-hypothesis">the latent state of a VLA’s vision-language model, represented by its K/V cache, contains enough information to forecast downstream safety failures before action sampling.</em> To test this, we introduce the CASC to predict a scene’s distribution of safety values for a tokenized dictionary of predicates, making it a <strong class="paper-role">run-time safety monitor</strong> or a trajectory-selection <strong class="paper-role">safety filter</strong>.</p>
       </div>
       <aside class="headline-result" aria-label="Headline result">
-        <strong><span class="result-approx">≈</span>15<span>%</span></strong>
+        <strong><span class="result-approx">≈</span>21<span>%</span></strong>
         <div>
           <p>fewer joint failures</p>
-          <span>Compared with random selection between two candidate trajectories in the held-out evaluation.</span>
+          <span>When choosing between three candidate diffusion samples.</span>
+          <span>Preventing hard safety failures in an estimated 669 held-out driving scenes.</span>
         </div>
       </aside>
     </section>
@@ -183,7 +184,7 @@
         </a>
         <p>Cross-attention safety critic for failure prediction and mitigation.</p>
       </div>
-      <a class="button secondary-button" href="assets/paper.pdf" aria-label="Paper (PDF)">Paper</a>
+      <a class="button secondary-button" href="assets/paper.pdf?v=front-page" aria-label="Paper (PDF)">Paper</a>
     </div>
   </footer>
 
